@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IkaSow accompagne particuliers et professionnels dans leurs projets immobiliers à Dakar et dans toute la région.">
+  <title>IkaSow — Immobilier d'exception</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #172019;
+      --muted: #687069;
+      --cream: #f3f1ea;
+      --paper: #fbfaf7;
+      --green: #2d5038;
+      --green-dark: #203a29;
+      --line: rgba(23, 32, 25, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+
+    .container {
+      width: min(1180px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .header {
+      position: absolute;
+      z-index: 20;
+      width: 100%;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+    .nav {
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: "Manrope", sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+    .logo span { color: #bac6b4; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-links a { transition: opacity 0.2s ease; }
+    .nav-links a:hover { opacity: 0.68; }
+    .nav-cta {
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      padding: 12px 18px;
+      border-radius: 999px;
+    }
+
+    .hero {
+      min-height: 720px;
+      height: 92vh;
+      max-height: 860px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      color: #fff;
+      background:
+        linear-gradient(90deg, rgba(13, 25, 17, 0.66) 0%, rgba(13, 25, 17, 0.18) 68%, rgba(13, 25, 17, 0.06) 100%),
+        url("https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2000&q=88") center/cover;
+    }
+    .hero-content {
+      width: 100%;
+      padding-bottom: 82px;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1 {
+      max-width: 760px;
+      margin: 0 0 38px;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(44px, 6vw, 78px);
+      line-height: 0.99;
+      letter-spacing: -0.055em;
+      font-weight: 600;
+    }
+
+    .search-bar {
+      width: min(890px, 100%);
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr auto;
+      align-items: center;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 8px;
+      box-shadow: 0 18px 50px rgba(10, 20, 13, 0.14);
+    }
+    .search-field {
+      min-height: 58px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 20px;
+      border-right: 1px solid var(--line);
+    }
+    .search-field label {
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .search-field select {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .search-button {
+      height: 58px;
+      border: 0;
+      border-radius: 6px;
+      padding: 0 24px;
+      background: var(--green);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .search-button:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+    section { padding: 112px 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 38px;
+    }
+    .section-head h2, .story h2, .contact h2 {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(36px, 4vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+    }
+    .text-link {
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .properties {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .property-card { min-width: 0; }
+    .property-image {
+      height: 410px;
+      overflow: hidden;
+      background: var(--cream);
+    }
+    .property-image img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(.2,.7,.2,1);
+    }
+    .property-card:hover .property-image img { transform: scale(1.035); }
+    .property-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 18px;
+    }
+    .property-meta h3 {
+      margin: 0 0 7px;
+      font-family: "Manrope", sans-serif;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+    }
+    .property-meta p { margin: 0; color: var(--muted); font-size: 14px; }
+    .price {
+      white-space: nowrap;
+      font-family: "Manrope", sans-serif;
+      font-weight: 700;
+    }
+
+    .story {
+      background: var(--cream);
+    }
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 90px;
+      align-items: center;
+    }
+    .story-image {
+      height: 610px;
+      object-fit: cover;
+    }
+    .story-copy { max-width: 480px; }
+    .story-copy h2 { margin: 18px 0 28px; }
+    .story-copy p {
+      color: var(--muted);
+      line-height: 1.75;
+      margin: 0 0 24px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 42px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+    }
+    .stat strong {
+      display: block;
+      font-family: "Manrope", sans-serif;
+      font-size: 30px;
+      letter-spacing: -0.04em;
+    }
+    .stat span { color: var(--muted); font-size: 12px; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .service {
+      min-height: 260px;
+      padding: 36px 38px 32px 0;
+    }
+    .service + .service {
+      border-left: 1px solid var(--line);
+      padding-left: 38px;
+    }
+    .service-number {
+      color: #9b9f98;
+      font-size: 12px;
+    }
+    .service h3 {
+      margin: 62px 0 12px;
+      font-family: "Manrope", sans-serif;
+      font-size: 21px;
+    }
+    .service p {
+      max-width: 290px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .contact {
+      background: var(--green-dark);
+      color: #fff;
+      text-align: center;
+    }
+    .contact h2 {
+      max-width: 720px;
+      margin: 18px auto 30px;
+    }
+    .contact .eyebrow { justify-content: center; }
+    .contact-button {
+      display: inline-block;
+      min-width: 190px;
+      padding: 16px 22px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    footer {
+      background: #17271e;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .footer-inner {
+      min-height: 132px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+      font-size: 13px;
+    }
+    .footer-links { display: flex; gap: 24px; }
+
+    @media (max-width: 900px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { height: 800px; }
+      .search-bar { grid-template-columns: 1fr 1fr; }
+      .search-field:nth-child(2) { border-right: 0; }
+      .search-button { width: 100%; grid-column: 1 / -1; }
+      .properties { grid-template-columns: 1fr 1fr; }
+      .property-card:last-child { display: none; }
+      .story-grid { gap: 45px; }
+      .story-image { height: 520px; }
+    }
+
+    @media (max-width: 680px) {
+      .container { width: min(100% - 32px, 1180px); }
+      .nav { height: 72px; }
+      .nav-cta { padding: 10px 13px; }
+      .hero { min-height: 680px; height: 88vh; background-position: 58% center; }
+      .hero-content { padding-bottom: 38px; }
+      h1 { font-size: 46px; margin-bottom: 28px; }
+      .search-bar { grid-template-columns: 1fr 1fr; }
+      .search-field { padding: 0 12px; }
+      .search-field:nth-child(3) { display: none; }
+      .search-field:nth-child(2) { border-right: 0; }
+      section { padding: 76px 0; }
+      .section-head { align-items: center; }
+      .section-head h2 { font-size: 38px; }
+      .properties { grid-template-columns: 1fr; }
+      .property-card:nth-child(2) { display: none; }
+      .property-image { height: 390px; }
+      .story-grid { grid-template-columns: 1fr; }
+      .story-image { height: 420px; }
+      .story-copy { max-width: none; }
+      .story-copy h2 { font-size: 42px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service { min-height: 210px; padding: 30px 0; }
+      .service + .service { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+      .service h3 { margin-top: 42px; }
+      .contact h2 { font-size: 40px; }
+      .footer-inner { padding: 28px 0; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="container nav" aria-label="Navigation principale">
+      <a class="logo" href="#" aria-label="IkaSow accueil">Ika<span>Sow</span></a>
+      <div class="nav-links">
+        <a href="#proprietes">Propriétés</a>
+        <a href="#services">Services</a>
+        <a href="#apropos">À propos</a>
+        <a class="nav-cta" href="#contact">Nous contacter</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="eyebrow">Immobilier · Dakar</div>
+        <h1>Trouvez un lieu à votre image.</h1>
+
+        <form class="search-bar" action="#proprietes">
+          <div class="search-field">
+            <label for="transaction">Je cherche à</label>
+            <select id="transaction" name="transaction">
+              <option>Acheter</option>
+              <option>Louer</option>
+              <option>Investir</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label for="type">Type de bien</label>
+            <select id="type" name="type">
+              <option>Villa</option>
+              <option>Appartement</option>
+              <option>Terrain</option>
+              <option>Bureau</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label for="zone">Zone</label>
+            <select id="zone" name="zone">
+              <option>Almadies</option>
+              <option>Ngor</option>
+              <option>Mermoz</option>
+              <option>Saly</option>
+            </select>
+          </div>
+          <button class="search-button" type="submit">Voir les biens</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="proprietes">
+      <div class="container">
+        <div class="section-head">
+          <h2>Biens sélectionnés</h2>
+          <a class="text-link" href="#">Toutes les propriétés</a>
+        </div>
+        <div class="properties">
+          <article class="property-card">
+            <a href="#">
+              <div class="property-image">
+                <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85" alt="Villa contemporaine à Dakar">
+              </div>
+              <div class="property-meta">
+                <div>
+                  <h3>Villa Amani</h3>
+                  <p>Les Almadies · 5 chambres</p>
+                </div>
+                <div class="price">Sur demande</div>
+              </div>
+            </a>
+          </article>
+          <article class="property-card">
+            <a href="#">
+              <div class="property-image">
+                <img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=900&q=85" alt="Appartement lumineux à Mermoz">
+              </div>
+              <div class="property-meta">
+                <div>
+                  <h3>Résidence Kira</h3>
+                  <p>Mermoz · 3 chambres</p>
+                </div>
+                <div class="price">450.000 F/m²</div>
+              </div>
+            </a>
+          </article>
+          <article class="property-card">
+            <a href="#">
+              <div class="property-image">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85" alt="Maison moderne avec piscine">
+              </div>
+              <div class="property-meta">
+                <div>
+                  <h3>Maison N'dar</h3>
+                  <p>Saly · 4 chambres</p>
+                </div>
+                <div class="price">Sur demande</div>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="apropos">
+      <div class="container story-grid">
+        <img class="story-image" src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1000&q=85" alt="Intérieur élégant proposé par IkaSow">
+        <div class="story-copy">
+          <div class="eyebrow">Notre approche</div>
+          <h2>Chaque projet mérite une attention unique.</h2>
+          <p>IkaSow accompagne particuliers, entreprises et investisseurs avec exigence et proximité. De la recherche du bien à la signature, nous vous offrons des conseils clairs et une expérience sans compromis.</p>
+          <a class="text-link" href="#contact">Découvrir IkaSow</a>
+          <div class="stats">
+            <div class="stat"><strong>12+</strong><span>ans d'expérience</span></div>
+            <div class="stat"><strong>240</strong><span>transactions</span></div>
+            <div class="stat"><strong>98%</strong><span>clients satisfaits</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Nos expertises</h2>
+        </div>
+        <div class="services-grid">
+          <article class="service">
+            <span class="service-number">01</span>
+            <h3>Achat & vente</h3>
+            <p>Une sélection rigoureuse et un accompagnement personnalisé à chaque étape.</p>
+          </article>
+          <article class="service">
+            <span class="service-number">02</span>
+            <h3>Location</h3>
+            <p>Des résidences adaptées à votre rythme de vie, pour une installation sereine.</p>
+          </article>
+          <article class="service">
+            <span class="service-number">03</span>
+            <h3>Conseil immobilier</h3>
+            <p>Des analyses locales et des stratégies solides pour optimiser vos investissements.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="eyebrow">Votre projet</div>
+        <h2>Commençons une conversation.</h2>
+        <a class="contact-button" href="mailto:contact@ikasow.com">Nous contacter</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="logo" href="#">Ika<span>Sow</span></a>
+      <div class="footer-links">
+        <a href="tel:+221000000000">+221 00 000 00 00</a>
+        <a href="mailto:contact@ikasow.com">contact@ikasow.com</a>
+      </div>
+      <span>© 2026 IkaSow</span>
+    </div>
+  </footer>
+</body>
+</html>
